@@ -11,6 +11,7 @@ Flask-SQLAlchemy==3.1.1
 future @ file:///AppleInternal/Library/BuildRoots/4~CQH2ugAdEkxx3ZkrZolIWlkoB3pJrxMjVv7CK8s/Library/Caches/com.apple.xbs/TemporaryDirectory.1I3Zwu/Sources/python3/future-0.18.2-py3-none-any.whl
 gitdb==4.0.12
 GitPython==3.2.1
+gunicorn==23.0.0
 idna==3.20
 importlib_metadata==8.7.1
 itsdangerous==2.2.0
