@@ -11,14 +11,66 @@
         <h1>{{ plan.plan_name }} Results</h1>
         <p class="subtitle">See how everyone voted.</p>
 
-        <div class="results-list">
-            {% for result in results %}
-                <div class="result-card">
-                    <span>{{ result.name }}</span>
-                    <strong>{{ result.votes }} votes</strong>
+        {% if results %}
+
+            <div class="podium">
+
+                {% if results|length > 1 %}
+                    <div class="podium-place second-place">
+                        <span class="rank">2nd</span>
+                        <strong>{{ results[1].name }}</strong>
+                        <span>{{ results[1].votes }} votes</span>
+                    </div>
+                {% endif %}
+
+                <div class="podium-place first-place">
+                    <span class="rank">1st</span>
+                    <strong>{{ results[0].name }}</strong>
+                    <span>{{ results[0].votes }} votes</span>
                 </div>
-            {% endfor %}
-        </div>
+
+                {% if results|length > 2 %}
+                    <div class="podium-place third-place">
+                        <span class="rank">3rd</span>
+                        <strong>{{ results[2].name }}</strong>
+                        <span>{{ results[2].votes }} votes</span>
+                    </div>
+                {% endif %}
+
+            </div>
+
+            <h2>All Results</h2>
+
+            <div class="results-list">
+                {% for result in results %}
+
+                    {% if total_votes > 0 %}
+                        {% set percentage = (result.votes / total_votes * 100) | round %}
+                    {% else %}
+                        {% set percentage = 0 %}
+                    {% endif %}
+
+                    <div class="result-card">
+                        <div>
+                            <strong>{{ result.name }}</strong>
+                            <p>{{ percentage }}%</p>
+                        </div>
+
+                        <strong>{{ result.votes }} votes</strong>
+                    </div>
+
+                {% endfor %}
+            </div>
+
+            <p class="total-votes">
+                Total Votes: {{ total_votes }}
+            </p>
+
+        {% else %}
+
+            <p>No options have been added yet.</p>
+
+        {% endif %}
 
         <div class="bottom-links">
             <a href="/plan/{{ plan.id }}">Back to Plan</a>

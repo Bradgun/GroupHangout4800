@@ -16,6 +16,10 @@
             <p><strong>Budget:</strong> {{ plan.budget }}</p>
         </div>
 
+        <a href="/plan/{{ plan.id }}/edit" class="button edit-button">
+            Edit Plan
+        </a>
+
         <h2>Add an Option</h2>
 
         <form method="POST" class="form-section">

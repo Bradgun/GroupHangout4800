@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Plan</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Edit Plan</h1>
+        <p class="subtitle">Update the details for this hangout.</p>
+
+        <form method="POST" class="form-section">
+
+            <label>Plan Name:</label>
+            <input type="text"
+                   name="plan_name"
+                   value="{{ plan.plan_name }}"
+                   required>
+
+            <label>Date:</label>
+            <input type="date"
+                   name="date"
+                   value="{{ plan.date }}"
+                   required>
+
+            <label>Budget:</label>
+            <input type="text"
+                   name="budget"
+                   value="{{ plan.budget }}"
+                   required>
+
+            <button type="submit" class="button">Save Changes</button>
+
+        </form>
+
+        <br>
+
+        <a href="/plan/{{ plan.id }}" class="back-link">Cancel</a>
+    </div>
+
+</body>
+</html>

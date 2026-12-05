@@ -7,6 +7,7 @@ app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///plans.db"
 
 db = SQLAlchemy(app)
 
+# Database Models   
 class Plan(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     plan_name = db.Column(db.String(100), nullable=False)
@@ -28,6 +29,7 @@ def home():
     plans = Plan.query.all()
     return render_template("index.html", plans=plans)
 
+# Create a new plan
 @app.route("/create", methods=["GET", "POST"])
 def create_plan():
     if request.method == "POST":
@@ -48,6 +50,7 @@ def create_plan():
 
     return render_template("create_plan.html")
 
+# View a plan, add options, and vote for options
 @app.route("/plan/<int:plan_id>", methods=["GET", "POST"])
 def view_plan(plan_id):
     plan = Plan.query.get_or_404(plan_id)
@@ -82,6 +85,23 @@ def view_plan(plan_id):
 
     return render_template("plan.html", plan=plan, options=options)
 
+# Edit an existing plan 
+@app.route("/plan/<int:plan_id>/edit", methods=["GET", "POST"])
+def edit_plan(plan_id):
+    plan = Plan.query.get_or_404(plan_id)
+
+    if request.method == "POST":
+        plan.plan_name = request.form["plan_name"]
+        plan.date = request.form["date"]
+        plan.budget = request.form["budget"]
+
+        db.session.commit()
+
+        return redirect(url_for("view_plan", plan_id=plan.id))
+
+    return render_template("edit_plan.html", plan=plan)
+
+# Display voting results for a plan
 @app.route("/plan/<int:plan_id>/results")
 def results(plan_id):
     plan = Plan.query.get_or_404(plan_id)
@@ -97,7 +117,16 @@ def results(plan_id):
             "votes": vote_count
         })
 
-    return render_template("results.html", plan=plan, results=results)
+    results.sort(key=lambda result: result["votes"], reverse=True)
+
+    total_votes = sum(result["votes"] for result in results)
+
+    return render_template(
+        "results.html",
+        plan=plan,
+        results=results,
+        total_votes=total_votes
+    )
 
 @app.route("/plan/<int:plan_id>/delete", methods=["POST"])
 def delete_plan(plan_id):
