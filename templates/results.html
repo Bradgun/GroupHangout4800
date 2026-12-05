@@ -6,15 +6,26 @@
 </head>
 <body>
 
-    <h1>{{ plan.plan_name }} Results</h1>
+    <div class="container">
 
-    <ul>
-        {% for result in results %}
-            <li>{{ result.name }} - {{ result.votes }} votes</li>
-        {% endfor %}
-    </ul>
+        <h1>{{ plan.plan_name }} Results</h1>
+        <p class="subtitle">See how everyone voted.</p>
 
-    <a href="/plan/{{ plan.id }}">Back to Plan</a>
+        <div class="results-list">
+            {% for result in results %}
+                <div class="result-card">
+                    <span>{{ result.name }}</span>
+                    <strong>{{ result.votes }} votes</strong>
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="bottom-links">
+            <a href="/plan/{{ plan.id }}">Back to Plan</a>
+            <a href="/">Back to Home</a>
+        </div>
+
+    </div>
 
 </body>
 </html>

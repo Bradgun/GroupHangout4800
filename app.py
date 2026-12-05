@@ -99,6 +99,21 @@ def results(plan_id):
 
     return render_template("results.html", plan=plan, results=results)
 
+@app.route("/plan/<int:plan_id>/delete", methods=["POST"])
+def delete_plan(plan_id):
+    plan = Plan.query.get_or_404(plan_id)
+
+    options = Option.query.filter_by(plan_id=plan.id).all()
+
+    for option in options:
+        Vote.query.filter_by(option_id=option.id).delete()
+        db.session.delete(option)
+
+    db.session.delete(plan)
+    db.session.commit()
+
+    return redirect(url_for("home"))
+
 if __name__ == "__main__":
     with app.app_context():
         db.create_all()

@@ -6,26 +6,27 @@
 </head>
 <body>
 
-    <h1>Create a New Plan</h1>
+    <div class="container">
+        <h1>Create a New Plan</h1>
+        <p class="subtitle">Add the basic details for your group hangout.</p>
 
-    <form method="POST">
-        <label>Plan Name:</label>
-        <input type="text" name="plan_name">
+        <form method="POST" class="form-section">
+            <label>Plan Name:</label>
+            <input type="text" name="plan_name" required>
 
-        <br><br>
+            <label>Date:</label>
+            <input type="date" name="date" required>
 
-        <label>Date:</label>
-        <input type="date" name="date">
+            <label>Budget:</label>
+            <input type="text" name="budget" placeholder="Example: $20 - $40" required>
 
-        <br><br>
+            <button type="submit" class="button">Create Plan</button>
+        </form>
 
-        <label>Budget:</label>
-        <input type="text" name="budget" placeholder="Example: $20 - $40">
+        <br>
 
-        <br><br>
-
-        <button type="submit">Create Plan</button>
-    </form>
+        <a href="/" class="back-link">Back to Home</a>
+    </div>
 
 </body>
 </html>

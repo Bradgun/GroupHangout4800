@@ -6,52 +6,59 @@
 </head>
 <body>
 
-    <h1>{{ plan.plan_name }}</h1>
+    <div class="container">
 
-    <p>Date: {{ plan.date }}</p>
-    <p>Budget: {{ plan.budget }}</p>
+        <h1>{{ plan.plan_name }}</h1>
+        <p class="subtitle">Plan details and group voting</p>
 
-    <h2>Add an Option</h2>
+        <div class="plan-details">
+            <p><strong>Date:</strong> {{ plan.date }}</p>
+            <p><strong>Budget:</strong> {{ plan.budget }}</p>
+        </div>
 
-    <form method="POST">
-        <input type="text" name="option_name" placeholder="Example: Bowling" required>
-        <button type="submit">Add Option</button>
-    </form>
+        <h2>Add an Option</h2>
 
-    <h2>Options</h2>
+        <form method="POST" class="form-section">
+            <input type="text" name="option_name" placeholder="Example: Bowling" required>
+            <button type="submit" class="button">Add Option</button>
+        </form>
 
-    <ul>
-        {% for option in options %}
-            <li>{{ option.name }}</li>
-        {% endfor %}
-    </ul>
+        <h2>Options</h2>
 
-    <h2>Vote</h2>
+        <div class="option-list">
+            {% for option in options %}
+                <div class="option-card">
+                    {{ option.name }}
+                </div>
+            {% endfor %}
+        </div>
 
-    <form method="POST">
-        <label>Your Name:</label>
-        <input type="text" name="voter_name" required>
+        <h2>Vote</h2>
 
-        <br><br>
+        <form method="POST" class="form-section">
 
-        {% for option in options %}
-            <input type="radio" name="option_id" value="{{ option.id }}" required>
-            {{ option.name }}
-            <br>
-        {% endfor %}
+            <label>Your Name:</label>
+            <input type="text" name="voter_name" required>
 
-        <br>
+            <div class="vote-options">
+                {% for option in options %}
+                    <label class="vote-card">
+                        <input type="radio" name="option_id" value="{{ option.id }}" required>
+                        {{ option.name }}
+                    </label>
+                {% endfor %}
+            </div>
 
-        <button type="submit">Submit Vote</button>
-    </form>
+            <button type="submit" class="button">Submit Vote</button>
 
-    <br>
+        </form>
 
-    <a href="/plan/{{ plan.id }}/results">View Results</a>
+        <div class="bottom-links">
+            <a href="/plan/{{ plan.id }}/results">View Results</a>
+            <a href="/">Back to Home</a>
+        </div>
 
-    <br><br>
-
-    <a href="/">Back to Home</a>
+    </div>
 
 </body>
 </html>
