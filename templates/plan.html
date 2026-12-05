@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ plan.plan_name }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>{{ plan.plan_name }}</h1>
+
+    <p>Date: {{ plan.date }}</p>
+    <p>Budget: {{ plan.budget }}</p>
+
+    <h2>Add an Option</h2>
+
+    <form method="POST">
+        <input type="text" name="option_name" placeholder="Example: Bowling" required>
+        <button type="submit">Add Option</button>
+    </form>
+
+    <h2>Options</h2>
+
+    <ul>
+        {% for option in options %}
+            <li>{{ option.name }}</li>
+        {% endfor %}
+    </ul>
+
+    <h2>Vote</h2>
+
+    <form method="POST">
+        <label>Your Name:</label>
+        <input type="text" name="voter_name" required>
+
+        <br><br>
+
+        {% for option in options %}
+            <input type="radio" name="option_id" value="{{ option.id }}" required>
+            {{ option.name }}
+            <br>
+        {% endfor %}
+
+        <br>
+
+        <button type="submit">Submit Vote</button>
+    </form>
+
+    <br>
+
+    <a href="/plan/{{ plan.id }}/results">View Results</a>
+
+    <br><br>
+
+    <a href="/">Back to Home</a>
+
+</body>
+</html>

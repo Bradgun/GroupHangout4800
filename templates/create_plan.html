@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Plan</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>Create a New Plan</h1>
+
+    <form method="POST">
+        <label>Plan Name:</label>
+        <input type="text" name="plan_name">
+
+        <br><br>
+
+        <label>Date:</label>
+        <input type="date" name="date">
+
+        <br><br>
+
+        <label>Budget:</label>
+        <input type="text" name="budget" placeholder="Example: $20 - $40">
+
+        <br><br>
+
+        <button type="submit">Create Plan</button>
+    </form>
+
+</body>
+</html>

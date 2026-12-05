@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Group Hangout Planner</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>Group Hangout Planner</h1>
+    <p>Make planning with friends easier.</p>
+
+    <a href="/create">
+        <button>Create a Plan</button>
+    </a>
+
+    <h2>Existing Plans</h2>
+
+    <ul>
+        {% for plan in plans %}
+            <li>
+                <a href="/plan/{{ plan.id }}">
+                    {{ plan.plan_name }}
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
+
+</body>
+</html>
