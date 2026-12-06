@@ -27,14 +27,78 @@
             <button type="submit" class="button">Add Option</button>
         </form>
 
+        <h2>Suggestions</h2>
+
+        <div class="suggestion-section">
+
+            <h3>Food</h3>
+
+            <div class="suggestion-list">
+
+                <form method="POST">
+                    <input type="hidden" name="option_name" value="Panda Express">
+                    <button type="submit" class="suggestion-button">+ Panda Express</button>
+                </form>
+
+                <form method="POST">
+                    <input type="hidden" name="option_name" value="Korean BBQ">
+                    <button type="submit" class="suggestion-button">+ Korean BBQ</button>
+                </form>
+
+                <form method="POST">
+                    <input type="hidden" name="option_name" value="Sushi">
+                    <button type="submit" class="suggestion-button">+ Sushi</button>
+                </form>
+
+                <form method="POST">
+                    <input type="hidden" name="option_name" value="Pizza">
+                    <button type="submit" class="suggestion-button">+ Pizza</button>
+                </form>
+
+            </div>
+
+            <h3>Activities</h3>
+
+            <div class="suggestion-list">
+
+                <form method="POST">
+                    <input type="hidden" name="option_name" value="Bowling">
+                    <button type="submit" class="suggestion-button">+ Bowling</button>
+                </form>
+
+                <form method="POST">
+                    <input type="hidden" name="option_name" value="Mini Golf">
+                    <button type="submit" class="suggestion-button">+ Mini Golf</button>
+                </form>
+
+                <form method="POST">
+                    <input type="hidden" name="option_name" value="Arcade">
+                    <button type="submit" class="suggestion-button">+ Arcade</button>
+                </form>
+
+                <form method="POST">
+                    <input type="hidden" name="option_name" value="Movies">
+                    <button type="submit" class="suggestion-button">+ Movies</button>
+                </form>
+
+            </div>
+
+        </div>
+
         <h2>Options</h2>
 
         <div class="option-list">
-            {% for option in options %}
-                <div class="option-card">
-                    {{ option.name }}
-                </div>
-            {% endfor %}
+            {% if options %}
+                {% for option in options %}
+                    <div class="option-card">
+                        {{ option.name }}
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p class="empty-message">
+                    No options have been added yet.
+                </p>
+            {% endif %}
         </div>
 
         <h2>Vote</h2>
@@ -47,7 +111,7 @@
             <div class="vote-options">
                 {% for option in options %}
                     <label class="vote-card">
-                        <input type="radio" name="option_id" value="{{ option.id }}" required>
+                        <input type="checkbox" name="option_ids" value="{{ option.id }}">
                         {{ option.name }}
                     </label>
                 {% endfor %}

@@ -222,3 +222,93 @@ h2 {
 .edit-button {
     margin-top: 15px;
 }
+
+.suggestion-section h3 {
+    margin-bottom: 10px;
+}
+
+.suggestion-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.suggestion-list form {
+    margin: 0;
+}
+
+.suggestion-button {
+    background-color: #f3f4f6;
+    border: 1px solid #ddd;
+    padding: 9px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.suggestion-button:hover {
+    background-color: #e5e7eb;
+}
+
+.button,
+.delete-button,
+.suggestion-button {
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.button:hover {
+    background-color: #1d4ed8;
+}
+
+.delete-button:hover {
+    background-color: #b91c1c;
+}
+
+.button:active,
+.delete-button:active,
+.suggestion-button:active {
+    transform: scale(0.98);
+}
+
+.empty-message {
+    color: #777;
+    background-color: #f8f8f8;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 20px 12px;
+    }
+
+    .container {
+        padding: 20px;
+    }
+
+    .plan-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .plan-actions {
+        width: 100%;
+    }
+
+    .podium {
+        gap: 6px;
+    }
+
+    .podium-place {
+        width: 90px;
+        padding: 10px;
+        font-size: 14px;
+    }
+
+    .bottom-links {
+        flex-direction: column;
+        gap: 10px;
+    }
+}

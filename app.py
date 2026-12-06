@@ -69,14 +69,16 @@ def view_plan(plan_id):
 
         elif "voter_name" in request.form:
             voter_name = request.form["voter_name"]
-            option_id = request.form["option_id"]
+            option_ids = request.form.getlist("option_ids")
 
-            new_vote = Vote(
-                voter_name=voter_name,
-                option_id=option_id
-            )
+            for option_id in option_ids:
+                new_vote = Vote(
+                    voter_name=voter_name,
+                    option_id=option_id
+                )
 
-            db.session.add(new_vote)
+                db.session.add(new_vote)
+
             db.session.commit()
 
         return redirect(url_for("view_plan", plan_id=plan.id))
